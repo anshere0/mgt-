@@ -1,0 +1,1349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MGT2003: Technology Entrepreneurship - Master Exam Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-main: #f8fafc;
+      --bg-card: #ffffff;
+      --bg-card-alt: #f1f5f9;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --primary: #1e3a8a;
+      --primary-light: #3b82f6;
+      --primary-subtle: #eff6ff;
+      --accent: #d97706;
+      --accent-light: #fef3c7;
+      --teal: #0d9488;
+      --teal-light: #ccfbf1;
+      --crimson: #dc2626;
+      --crimson-light: #fee2e2;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.07), 0 2px 4px -2px rgb(0 0 0 / 0.07);
+      --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+      --radius: 12px;
+      --radius-sm: 8px;
+    }
+
+    [data-theme="dark"] {
+      --bg-main: #090d16;
+      --bg-card: #131b2e;
+      --bg-card-alt: #1a243b;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --primary: #3b82f6;
+      --primary-light: #60a5fa;
+      --primary-subtle: #172554;
+      --accent: #f59e0b;
+      --accent-light: #451a03;
+      --teal: #14b8a6;
+      --teal-light: #042f2e;
+      --crimson: #ef4444;
+      --crimson-light: #450a0a;
+      --border: #22304d;
+      --border-strong: #334155;
+      --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.3);
+      --shadow-lg: 0 10px 20px -3px rgb(0 0 0 / 0.5);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      line-height: 1.65;
+      transition: background-color 0.25s ease, color 0.25s ease;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Top Navbar */
+    .top-nav {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 0.75rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+    [data-theme="dark"] .top-nav {
+      background: rgba(19, 27, 46, 0.85);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+      color: inherit;
+    }
+    .brand-badge {
+      background: linear-gradient(135deg, #1e3a8a, #3b82f6);
+      color: white;
+      font-weight: 800;
+      font-size: 0.8rem;
+      padding: 0.25rem 0.6rem;
+      border-radius: var(--radius-sm);
+      letter-spacing: 0.05em;
+    }
+    .brand-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+    .brand-subtitle {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      display: block;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .search-input {
+      padding: 0.45rem 0.9rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--bg-card);
+      color: var(--text-main);
+      font-size: 0.85rem;
+      width: 220px;
+      outline: none;
+      transition: all 0.2s;
+    }
+    .search-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+      width: 280px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.45rem 0.85rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.2s;
+      border: 1px solid transparent;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+    }
+    .btn-primary:hover {
+      opacity: 0.9;
+      transform: translateY(-1px);
+    }
+    .btn-outline {
+      background: var(--bg-card);
+      color: var(--text-main);
+      border-color: var(--border);
+    }
+    .btn-outline:hover {
+      background: var(--bg-card-alt);
+    }
+    .btn-accent {
+      background: var(--accent);
+      color: white;
+    }
+    .btn-accent:hover {
+      opacity: 0.9;
+    }
+
+    /* Sub-Navigation Tabs */
+    .tab-bar {
+      position: sticky;
+      top: 60px;
+      z-index: 990;
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      overflow-x: auto;
+      padding: 0 1.5rem;
+      gap: 0.5rem;
+    }
+    .tab-btn {
+      padding: 0.85rem 1.2rem;
+      background: transparent;
+      border: none;
+      border-bottom: 3px solid transparent;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .tab-btn:hover {
+      color: var(--text-main);
+    }
+    .tab-btn.active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+    .tab-btn .count-badge {
+      background: var(--primary-subtle);
+      color: var(--primary);
+      font-size: 0.75rem;
+      padding: 0.15rem 0.45rem;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1200px;
+      margin: 1.5rem auto;
+      padding: 0 1.5rem;
+    }
+
+    /* Hero Banner */
+    .hero-banner {
+      background: linear-gradient(135deg, #1e3a8a 0%, #1e1b4b 100%);
+      color: white;
+      border-radius: var(--radius);
+      padding: 2rem;
+      margin-bottom: 2rem;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+    }
+    .hero-title {
+      font-size: 1.75rem;
+      font-weight: 800;
+      line-height: 1.25;
+      margin-bottom: 0.5rem;
+    }
+    .hero-desc {
+      color: #cbd5e1;
+      font-size: 0.95rem;
+      max-width: 700px;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    /* Section Cards */
+    .tab-content {
+      display: none;
+    }
+    .tab-content.active {
+      display: block;
+      animation: fadeIn 0.25s ease;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.75rem;
+      margin-bottom: 1.75rem;
+      box-shadow: var(--shadow);
+    }
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 1.25rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .card-title {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .card-badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.25rem 0.6rem;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .badge-core { background: var(--crimson-light); color: var(--crimson); }
+    .badge-unit { background: var(--primary-subtle); color: var(--primary); }
+    .badge-accent { background: var(--accent-light); color: var(--accent); }
+    .badge-teal { background: var(--teal-light); color: var(--teal); }
+
+    h2 { font-size: 1.25rem; font-weight: 700; color: var(--primary); margin: 1.25rem 0 0.5rem; }
+    h3 { font-size: 1.05rem; font-weight: 600; color: var(--teal); margin: 1rem 0 0.4rem; }
+    p { margin-bottom: 0.85rem; color: var(--text-main); }
+
+    /* Scholar Callouts */
+    .callout {
+      background: var(--primary-subtle);
+      border-left: 4px solid var(--primary);
+      padding: 1rem 1.25rem;
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      margin: 1.25rem 0;
+      font-style: italic;
+    }
+    .callout-title {
+      font-style: normal;
+      font-weight: 700;
+      font-size: 0.85rem;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.35rem;
+      display: block;
+    }
+    .callout-warn {
+      background: var(--crimson-light);
+      border-left-color: var(--crimson);
+      color: var(--text-main);
+    }
+    .callout-warn .callout-title {
+      color: var(--crimson);
+    }
+
+    /* Tables */
+    .table-container {
+      overflow-x: auto;
+      margin: 1.25rem 0;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      text-align: left;
+    }
+    th {
+      background: #1e3a8a;
+      color: white;
+      padding: 0.75rem 1rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+    td {
+      padding: 0.75rem 1rem;
+      border-top: 1px solid var(--border);
+      color: var(--text-main);
+    }
+    tr:nth-child(even) td {
+      background: var(--bg-card-alt);
+    }
+    tr:hover td {
+      background: var(--primary-subtle);
+    }
+
+    /* Diagram Figures */
+    .figure-container {
+      background: var(--bg-card-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 1rem;
+      margin: 1.5rem 0;
+      text-align: center;
+    }
+    .figure-img {
+      max-width: 100%;
+      height: auto;
+      border-radius: var(--radius-sm);
+      box-shadow: var(--shadow);
+      cursor: zoom-in;
+      transition: transform 0.2s;
+    }
+    .figure-img:hover {
+      transform: scale(1.01);
+    }
+    .figure-caption {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-top: 0.6rem;
+      font-style: italic;
+    }
+
+    /* Bullet Lists */
+    ul, ol {
+      margin: 0.75rem 0 1rem 1.5rem;
+    }
+    li {
+      margin-bottom: 0.5rem;
+    }
+    li strong {
+      color: var(--primary);
+    }
+
+    /* Diagram Gallery Grid */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 1.5rem;
+    }
+    .gallery-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1rem;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .gallery-item img {
+      width: 100%;
+      border-radius: var(--radius-sm);
+      margin-bottom: 0.75rem;
+      cursor: zoom-in;
+    }
+    .gallery-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 0.25rem;
+    }
+    .gallery-tag {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    /* Modal / Lightbox */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 2000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.85);
+      backdrop-filter: blur(8px);
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+    .modal.active {
+      display: flex;
+    }
+    .modal-content {
+      max-width: 90%;
+      max-height: 90vh;
+      border-radius: var(--radius);
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    }
+    .modal-close {
+      position: absolute;
+      top: 1.5rem;
+      right: 2rem;
+      color: white;
+      font-size: 2rem;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    /* Quick Jump Pills */
+    .quick-jump {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-bottom: 1.5rem;
+    }
+    .jump-pill {
+      background: var(--bg-card-alt);
+      color: var(--text-main);
+      padding: 0.3rem 0.7rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      transition: all 0.2s;
+    }
+    .jump-pill:hover {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+    }
+
+    /* Print Styles */
+    @media print {
+      .top-nav, .tab-bar, .hero-actions, .quick-jump, .modal-close {
+        display: none !important;
+      }
+      body { background: #fff; color: #000; font-size: 10pt; }
+      .container { max-width: 100%; padding: 0; margin: 0; }
+      .tab-content { display: block !important; }
+      .card { page-break-inside: avoid; border: 1px solid #ddd; box-shadow: none; margin-bottom: 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Header Navigation -->
+  <header class="top-nav">
+    <div class="brand">
+      <span class="brand-badge">MGT2003</span>
+      <div>
+        <span class="brand-title">Technology Entrepreneurship</span>
+        <span class="brand-subtitle">Master Notes & Interactive Exam Portal</span>
+      </div>
+    </div>
+
+    <div class="nav-actions">
+      <input type="text" id="siteSearch" class="search-input" placeholder="🔍 Search concepts, terms...">
+      <button class="btn btn-outline" id="themeToggle" title="Toggle Dark/Light Mode">🌙 Theme</button>
+      <button class="btn btn-primary" onclick="window.print()" title="Print to PDF">🖨️ Print / PDF</button>
+    </div>
+  </header>
+
+  <!-- Navigation Tab Bar -->
+  <nav class="tab-bar">
+    <button class="tab-btn active" data-target="tab-priority">
+      <span>🎯 8 Important Topics (Focus)</span>
+      <span class="count-badge">8</span>
+    </button>
+    <button class="tab-btn" data-target="tab-co1">
+      <span>📘 Unit 1 / CO1 Notes</span>
+      <span class="count-badge">Full</span>
+    </button>
+    <button class="tab-btn" data-target="tab-co2">
+      <span>🚀 Unit 2 / CO2 Notes</span>
+      <span class="count-badge">Full</span>
+    </button>
+    <button class="tab-btn" data-target="tab-diagrams">
+      <span>🖼️ Diagram Gallery</span>
+      <span class="count-badge">15</span>
+    </button>
+    <button class="tab-btn" data-target="tab-revision">
+      <span>⚡ 1-Page Cheatsheet</span>
+      <span class="count-badge">Quick</span>
+    </button>
+  </nav>
+
+  <!-- Main Container -->
+  <main class="container">
+
+    <!-- Hero Banner with File Access Links -->
+    <section class="hero-banner">
+      <div>
+        <h1 class="hero-title">MGT2003 Complete Study Hub & Notes</h1>
+        <p class="hero-desc">All comprehensive lecture notes, scholarly definitions, theoretical frameworks, and 15 visual schematics across Course Outcomes 1 & 2. Ready for university 10-mark answers.</p>
+      </div>
+      <div class="hero-actions">
+        <a href="MGT2003_CO1_Notes_Understanding_Entrepreneurship.docx" class="btn btn-outline" download>📥 Download CO1 Docx</a>
+        <a href="MGT2003_CO2_Notes_Entrepreneurship_Journey.docx" class="btn btn-outline" download>📥 Download CO2 Docx</a>
+        <a href="MGT2003_Revision_Sheet_and_8_Important_Topics.docx" class="btn btn-accent" download>📥 Download Revision Docx</a>
+      </div>
+    </section>
+
+    <!-- ========================================================================= -->
+    <!-- TAB 1: 8 IMPORTANT TOPICS (HANDWRITTEN PRIORITY) -->
+    <!-- ========================================================================= -->
+    <div id="tab-priority" class="tab-content active">
+      
+      <div class="quick-jump">
+        <span style="font-weight: 700; font-size: 0.85rem; align-self: center;">Jump to Topic:</span>
+        <a href="#topic-1" class="jump-pill">1. Functions of Entrepreneurship</a>
+        <a href="#topic-2" class="jump-pill">2. Competencies & Characteristics</a>
+        <a href="#topic-3" class="jump-pill">3. Entrepreneurial Values</a>
+        <a href="#topic-4" class="jump-pill">4. Entrepreneurship Process</a>
+        <a href="#topic-5" class="jump-pill">5. Entrepreneur vs Intrapreneur</a>
+        <a href="#topic-6" class="jump-pill">6. Business Opportunity Concept</a>
+        <a href="#topic-7" class="jump-pill">7. Identification & Assessment</a>
+        <a href="#topic-8" class="jump-pill">8. Innovation in Entrepreneurship</a>
+      </div>
+
+      <!-- TOPIC 1 -->
+      <article id="topic-1" class="card">
+        <div class="card-header">
+          <div>
+            <span class="card-badge badge-core">Priority 1 • 10 Marks</span>
+            <h2 class="card-title">1. Functions of Entrepreneurship & the Entrepreneur</h2>
+          </div>
+          <span style="font-size: 0.8rem; color: var(--text-muted);">Syllabus: Unit 1 / CO1</span>
+        </div>
+
+        <div class="callout">
+          <span class="callout-title">Scholarly Anchor Definition</span>
+          "Entrepreneur is one who always searches for change, responds to it, and exploits it as an opportunity. Innovation is the specific instrument of entrepreneurship. It is an act that endows resources with a new capacity to create wealth; innovation indeed creates a resource." — <strong>Peter F. Drucker (1985)</strong>
+        </div>
+
+        <div class="figure-container">
+          <img src="docx_assets/diagram_co1_functions.png" alt="Functions of an Entrepreneur" class="figure-img" onclick="openModal(this.src)">
+          <div class="figure-caption">Figure 1.1: 6 Core Functions of an Entrepreneur (6-Pillar Framework)</div>
+        </div>
+
+        <h3>The 6 Core Functions Detailed (Exam Blueprint):</h3>
+        <ul>
+          <li><strong>1. Schumpeterian Innovation:</strong> Introducing novel products, adopting groundbreaking manufacturing techniques, pioneering virgin markets, or finding alternative raw materials. <em>Example:</em> Tata Nano engineered frugal assembly lines to introduce the world's most affordable car.</li>
+          <li><strong>2. Risk & Uncertainty Absorption:</strong> Acting as the economic shock absorber. Entrepreneurs invest personal capital and reputation into an unpredictable future without guaranteed wages or safety nets.</li>
+          <li><strong>3. Factor Mobilization & Assembly:</strong> Assembling the 4 classical economic factors of production: Land (real estate/servers), Labour (cross-functional engineering and sales talent), Capital (seed/VC/debt), and Enterprise (governance).</li>
+          <li><strong>4. High-Stakes Strategic Decision-Making:</strong> Setting venture vectors under extreme ambiguity—product lines, plant capacity, software architecture, pricing, and capital sourcing.</li>
+          <li><strong>5. Managerial & Leadership Functions (POSDCORB):</strong> Operationalizing corporate vision through Planning, Organizing, Staffing, Directing, Coordinating, Reporting, and Budgeting.</li>
+          <li><strong>6. Problem Framing & Stakeholder Commitment:</strong> Deconstructing ambiguous market friction into structured engineering sprints and inspiring early employees and investors during cash-crunch crises.</li>
+        </ul>
+      </article>
+
+      <!-- TOPIC 2 -->
+      <article id="topic-2" class="card">
+        <div class="card-header">
+          <div>
+            <span class="card-badge badge-core">Priority 2 • 10 Marks</span>
+            <h2 class="card-title">2. Entrepreneurial Competencies & Characteristics</h2>
+          </div>
+          <span style="font-size: 0.8rem; color: var(--text-muted);">Syllabus: Unit 1 / CO1</span>
+        </div>
+
+        <div class="callout">
+          <span class="callout-title">Core Definition</span>
+          An <strong>Entrepreneurial Competency</strong> is an underlying set of specialized Knowledge, practical Skills, Behavioral Traits, and Attitudes (KSAO) that enables a founder to navigate startup uncertainty and achieve superior venture performance (David McClelland Framework).
+        </div>
+
+        <div class="figure-container">
+          <img src="docx_assets/diagram_co1_competencies.png" alt="Entrepreneurial Competencies" class="figure-img" onclick="openModal(this.src)">
+          <div class="figure-caption">Figure 1.2: Integrated Entrepreneurial Competency Model</div>
+        </div>
+
+        <h3>The 8 Essential Behavioral Competencies:</h3>
+        <ul>
+          <li><strong>1. Insatiable Curiosity & Market Alertness:</strong> Continuously scanning environments for inefficiencies, customer complaints, and asking "Why does this friction exist?".</li>
+          <li><strong>2. Structured Experimentation:</strong> Formulating scientific hypotheses and testing MVPs before committing capital.</li>
+          <li><strong>3. Cognitive Flexibility & Adaptability:</strong> The agility to pivot product features or business models when empirical data disproves initial beliefs.</li>
+          <li><strong>4. Fact-Based Decisive Judgment:</strong> Making crisp, timely decisions under high ambiguity without falling into analysis paralysis.</li>
+          <li><strong>5. Calculated Risk Mitigation:</strong> Refusing reckless gambling; systematically modeling worst-case scenarios and securing downside hedges.</li>
+          <li><strong>6. Comfort with Failure & Tenacity (The "Overcomer"):</strong> Startups face 3 to 4 near-death cash crises. The founder treats failure as iterative data rather than defeat.</li>
+          <li><strong>7. Cross-Functional Team Building:</strong> Identifying personal blind spots and recruiting complementary talent across technology, marketing, and finance.</li>
+          <li><strong>8. Long-Term Strategic Vision:</strong> Maintaining persistence and endurance beyond launch excitement into multi-year scaling phases.</li>
+        </ul>
+      </article>
+
+      <!-- TOPIC 3 -->
+      <article id="topic-3" class="card">
+        <div class="card-header">
+          <div>
+            <span class="card-badge badge-core">Priority 3 • 10 Marks</span>
+            <h2 class="card-title">3. Entrepreneurial Values & Ethics</h2>
+          </div>
+          <span style="font-size: 0.8rem; color: var(--text-muted);">Syllabus: Unit 1 / CO1</span>
+        </div>
+
+        <div class="figure-container">
+          <img src="docx_assets/diagram_co1_values.png" alt="Entrepreneurial Values" class="figure-img" onclick="openModal(this.src)">
+          <div class="figure-caption">Figure 1.3: The 4 Foundational Values Governing Entrepreneurial Behavior</div>
+        </div>
+
+        <h3>The 4 Core Values Explained:</h3>
+        <ul>
+          <li><strong>1. Innovativeness & Creative Distinction:</strong> A philosophical commitment to creating differentiated value rather than settling for uninspired copying.</li>
+          <li><strong>2. Independence & Autonomy (Internal Locus of Control):</strong> A fierce desire for self-determination. Believing that one's destiny is shaped by one's own actions and grit rather than external luck.</li>
+          <li><strong>3. Quest for Outstanding Achievement (David McClelland's N-Ach):</strong> Setting challenging stretch goals, pursuing mastery, and constantly striving to outdo past personal milestones.</li>
+          <li><strong>4. Work Ethics, Dignity of Labour & Integrity:</strong> Uncompromising truthfulness with investors and customers, respect for workers, and long-term societal responsibility.</li>
+        </ul>
+      </article>
+
+      <!-- TOPIC 4 -->
+      <article id="topic-4" class="card">
+        <div class="card-header">
+          <div>
+            <span class="card-badge badge-core">Priority 4 • 10 Marks</span>
+            <h2 class="card-title">4. The Entrepreneurship Process & Journey</h2>
+          </div>
+          <span style="font-size: 0.8rem; color: var(--text-muted);">Syllabus: Unit 2 / CO2</span>
+        </div>
+
+        <div class="figure-container">
+          <img src="docx_assets/diagram_co2_process_journey.png" alt="Entrepreneurial Journey" class="figure-img" onclick="openModal(this.src)">
+          <div class="figure-caption">Figure 2.1: The 7 Sequential Stages of the Entrepreneurial Process</div>
+        </div>
+
+        <h3>The 7 Sequential Stages of Venture Creation:</h3>
+        <ol>
+          <li><strong>1. Environmental Scanning & Ideation:</strong> Screening market anomalies, technological shifts, and lifestyle trends across 16 ideation sources.</li>
+          <li><strong>2. Opportunity Identification & Screening:</strong> Filtering raw ideas using economic demand analysis, raw material access, and competitive gap assessments.</li>
+          <li><strong>3. Comprehensive Feasibility Analysis:</strong> Evaluating the 4 Pillars (Technical, Economic, Operational, Schedule - TEOS).</li>
+          <li><strong>4. Business Model & Formal Business Plan:</strong> Formulating the 9-block Business Model Canvas and authoring the 10-section formal Business Plan.</li>
+          <li><strong>5. Customer Discovery & Validation (Steve Blank):</strong> Testing problem, solution, and pricing hypotheses with Earlyvangelists using MVPs.</li>
+          <li><strong>6. Resource Mobilization & Team Assembly:</strong> Securing seed capital (Angel/VC/Debt), filing patents, and hiring co-founders.</li>
+          <li><strong>7. Venture Launch, Creation & Scaling:</strong> Executing aggressive go-to-market strategies, optimizing customer acquisition costs (CAC), and expanding operations.</li>
+        </ol>
+      </article>
+
+      <!-- TOPIC 5 -->
+      <article id="topic-5" class="card">
+        <div class="card-header">
+          <div>
+            <span class="card-badge badge-core">Priority 5 • 10 Marks</span>
+            <h2 class="card-title">5. Comparative Analysis: Entrepreneur vs. Intrapreneur vs. Employee</h2>
+          </div>
+          <span style="font-size: 0.8rem; color: var(--text-muted);">Syllabus: Unit 1 / CO1</span>
+        </div>
+
+        <div class="callout">
+          <span class="callout-title">Origin & Terminology</span>
+          The term <strong>"Intrapreneur"</strong> was coined by <strong>Gifford Pinchot III</strong> in 1978 in his seminal work <em>"Intra-Corporate Entrepreneurship"</em>. An intrapreneur is an inside-the-corporation entrepreneur who uses corporate resources, capital, and labs to develop new products or divisions without personal financial risk.
+        </div>
+
+        <div class="figure-container">
+          <img src="docx_assets/diagram_co1_entrepreneur_vs_intrapreneur.png" alt="Triad Comparison" class="figure-img" onclick="openModal(this.src)">
+          <div class="figure-caption">Figure 1.5: Triad Comparison Model</div>
+        </div>
+
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Dimension</th>
+                <th>Traditional Employee</th>
+                <th>Corporate Intrapreneur</th>
+                <th>Independent Entrepreneur</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Primary Goal</strong></td>
+                <td>Job security, steady income</td>
+                <td>Drive innovation inside firm</td>
+                <td>Build independent viable venture</td>
+              </tr>
+              <tr>
+                <td><strong>Capital Sourced</strong></td>
+                <td>Zero capital required</td>
+                <td>Funded by corporate R&D</td>
+                <td>Personal savings, debt, Angel/VC</td>
+              </tr>
+              <tr>
+                <td><strong>Financial Risk</strong></td>
+                <td>Zero personal liability</td>
+                <td>Zero personal capital loss</td>
+                <td>Total personal financial liability</td>
+              </tr>
+              <tr>
+                <td><strong>Autonomy</strong></td>
+                <td>Strictly bound by hierarchy & SOPs</td>
+                <td>High operational freedom inside firm</td>
+                <td>Complete sovereign strategic authority</td>
+              </tr>
+              <tr>
+                <td><strong>Resource Access</strong></td>
+                <td>Departmental budget only</td>
+                <td>Leverages massive corporate labs & brand</td>
+                <td>Must personally find and negotiate all</td>
+              </tr>
+              <tr>
+                <td><strong>Compensation</strong></td>
+                <td>Fixed salary + routine bonus</td>
+                <td>Salary + bonus + venture upside</td>
+                <td>Unlimited residual profits & equity</td>
+              </tr>
+              <tr>
+                <td><strong>Failure Cost</strong></td>
+                <td>Appraisal reprimand</td>
+                <td>Corporate R&D write-off</td>
+                <td>Personal bankruptcy & insolvency</td>
+              </tr>
+              <tr>
+                <td><strong>Classic Cases</strong></td>
+                <td>Corporate Managers</td>
+                <td>Sony PlayStation, 3M Post-It, Gmail</td>
+                <td>Apple, Tesla, Microsoft, Amazon</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <!-- TOPIC 6 -->
+      <article id="topic-6" class="card">
+        <div class="card-header">
+          <div>
+            <span class="card-badge badge-core">Priority 6 • 10 Marks</span>
+            <h2 class="card-title">6. Business Opportunity: Concept, Characteristics & Discovery</h2>
+          </div>
+          <span style="font-size: 0.8rem; color: var(--text-muted);">Syllabus: Unit 2 / CO2</span>
+        </div>
+
+        <div class="callout">
+          <span class="callout-title">Core Definition</span>
+          A <strong>Business Opportunity</strong> is an attractive, durable, timely, and anchored proposition that creates value for buyers by eliminating painful friction at a price that yields sustainable commercial profit.
+        </div>
+
+        <h3>Idea vs. Opportunity (Exam Distinction):</h3>
+        <p>An <strong>Idea</strong> is an unproven mental thought with unknown market demand. An <strong>Opportunity</strong> is a validated proposition backed by demonstrable customer willingness to pay, attractive market size, high gross margins, and defensible competitive barriers.</p>
+
+        <h3>4 Pathways to Opportunity Discovery:</h3>
+        <ul>
+          <li><strong>1. Listening to Potential Leads & Lost Prospects:</strong> Uncovering why prospects rejected existing products (overpricing, missing features).</li>
+          <li><strong>2. Deep Listening to Current Customers:</strong> Identifying secondary friction, slow workflows, and workarounds.</li>
+          <li><strong>3. Competitor Landscape Auditing:</strong> Reading 1-star reviews of market leaders to exploit customer service voids and rigid contracts.</li>
+          <li><strong>4. Tracking Macro Industry Trends (PESTLE):</strong> Capitalizing on regulatory changes (EV subsidies), social trends (remote work), and tech breakthroughs (GenAI).</li>
+        </ul>
+      </article>
+
+      <!-- TOPIC 7 -->
+      <article id="topic-7" class="card">
+        <div class="card-header">
+          <div>
+            <span class="card-badge badge-core">Priority 7 • 10 Marks</span>
+            <h2 class="card-title">7. Opportunity Identification & Assessment (Thunderbird Model)</h2>
+          </div>
+          <span style="font-size: 0.8rem; color: var(--text-muted);">Syllabus: Unit 2 / CO2</span>
+        </div>
+
+        <div class="figure-container">
+          <img src="docx_assets/diagram_co2_opportunity_assessment.png" alt="Opportunity Assessment Plan" class="figure-img" onclick="openModal(this.src)">
+          <div class="figure-caption">Figure 2.4: The Thunderbird 4-Part Opportunity Assessment Plan</div>
+        </div>
+
+        <h3>The 4 Sections of the Thunderbird Plan:</h3>
+        <ul>
+          <li><strong>Section 1: Product / Service Description:</strong> Precise customer pain points eliminated; proprietary intellectual property (patents, trade secrets); competitive matrix highlighting unique differentiators.</li>
+          <li><strong>Section 2: Assessment of the Opportunity:</strong> Quantitative market sizing (TAM, SAM, SOM); 5-year historical and projected CAGR; target buyer persona psychographics.</li>
+          <li><strong>Section 3: Entrepreneurial Self & Team Assessment:</strong> Founder motivation, technical domain expertise, leadership stamina, and critical talent gaps.</li>
+          <li><strong>Section 4: Venture Translation Roadmap:</strong> Chronological milestone execution schedule; capital required per milestone; financing strategy.</li>
+        </ul>
+
+        <div class="figure-container">
+          <img src="docx_assets/diagram_co2_tam_sam_som.png" alt="TAM SAM SOM Market Sizing" class="figure-img" onclick="openModal(this.src)">
+          <div class="figure-caption">Figure 2.5: Concentric Market Sizing Framework (TAM vs SAM vs SOM)</div>
+        </div>
+      </article>
+
+      <!-- TOPIC 8 -->
+      <article id="topic-8" class="card">
+        <div class="card-header">
+          <div>
+            <span class="card-badge badge-core">Priority 8 • 10 Marks</span>
+            <h2 class="card-title">8. Innovation in Entrepreneurship & Structured Ideation</h2>
+          </div>
+          <span style="font-size: 0.8rem; color: var(--text-muted);">Syllabus: Unit 2 / CO2</span>
+        </div>
+
+        <div class="callout">
+          <span class="callout-title">Schumpeterian Innovation Theory</span>
+          Joseph Schumpeter established that Innovation is the engine of <strong>"Creative Destruction"</strong>—incessantly revolutionizing economic structures from within. Schumpeter outlined 5 forms: (1) New product, (2) New production method, (3) New market, (4) New supply source, and (5) New industrial organization/monopoly.
+        </div>
+
+        <div class="figure-container">
+          <img src="docx_assets/diagram_innovation_matrix.png" alt="Innovation Typology Matrix" class="figure-img" onclick="openModal(this.src)">
+          <div class="figure-caption">Figure 2.3: Innovation Typology Matrix (Technology vs Market Novelty)</div>
+        </div>
+
+        <h3>The 4 Types of Innovation:</h3>
+        <ul>
+          <li><strong>1. Incremental Innovation:</strong> Existing Tech in Existing Market (iPhone 14 to iPhone 15).</li>
+          <li><strong>2. Radical Innovation:</strong> New Tech creating a New Market (Commercial Aviation, mRNA).</li>
+          <li><strong>3. Disruptive Innovation (Clayton Christensen):</strong> Simpler/cheaper tech overtakes incumbents from bottom of market (Netflix vs Blockbuster).</li>
+          <li><strong>4. Architectural Innovation:</strong> Existing tech applied to new market/architecture (Desktop Copiers, Smartwatches).</li>
+        </ul>
+
+        <div class="figure-container">
+          <img src="docx_assets/diagram_co2_scamper.png" alt="SCAMPER Ideation Framework" class="figure-img" onclick="openModal(this.src)">
+          <div class="figure-caption">Figure 2.2: The SCAMPER Creative Ideation Framework</div>
+        </div>
+
+        <h3>Key Structured Ideation Methods:</h3>
+        <ul>
+          <li><strong>Brainstorming (Alex Osborn's 4 Rules):</strong> No criticism, Freewheeling welcomed, Large quantity sought, Combine & improve.</li>
+          <li><strong>SCAMPER Checklist:</strong> Substitute, Combine, Adapt, Modify/Magnify, Put to other uses, Eliminate/Minify, Reverse/Rearrange.</li>
+          <li><strong>Synectics (William Gordon):</strong> Problem solving through analogy: Stage 1 (Make strange familiar) & Stage 2 (Make familiar strange).</li>
+        </ul>
+      </article>
+
+    </div>
+
+    <!-- ========================================================================= -->
+    <!-- TAB 2: UNIT 1 / CO1 NOTES -->
+    <!-- ========================================================================= -->
+    <div id="tab-co1" class="tab-content">
+      <article class="card">
+        <div class="card-header">
+          <div>
+            <span class="card-badge badge-unit">Unit 1 / CO1 • Comprehensive</span>
+            <h2 class="card-title">Module 1: Understanding Entrepreneurship</h2>
+          </div>
+        </div>
+
+        <h2>1. Definitions and Historical Evolution</h2>
+        <p>The term <em>entrepreneur</em> originates from the 14th-century French verb <em>entreprendre</em> ("to undertake"). It refers to an individual who mobilizes resources under uncertainty to establish a commercial enterprise.</p>
+
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Theorist / Scholar</th>
+                <th>Core Concept</th>
+                <th>Theoretical Contribution</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Richard Cantillon (1755)</strong></td>
+                <td>Economic Risk Bearer</td>
+                <td>Buys factors of production at known prices; sells output at uncertain prices in the future.</td>
+              </tr>
+              <tr>
+                <td><strong>Jean-Baptiste Say (1803)</strong></td>
+                <td>Resource Optimizer</td>
+                <td>Shifts economic resources out of an area of lower productivity into an area of higher productivity.</td>
+              </tr>
+              <tr>
+                <td><strong>Joseph Schumpeter (1934)</strong></td>
+                <td>Creative Destruction</td>
+                <td>Introduces novel factor combinations that disrupt existing economic equilibria.</td>
+              </tr>
+              <tr>
+                <td><strong>Peter F. Drucker (1985)</strong></td>
+                <td>Opportunity Exploiter</td>
+                <td>Innovation is the specific tool of entrepreneurship that endows resources with wealth-creating capacity.</td>
+              </tr>
+              <tr>
+                <td><strong>David McClelland (1961)</strong></td>
+                <td>Psychological N-Ach</td>
+                <td>Driven by high Need for Achievement, moderate calculated risk-taking, and internal locus of control.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>2. Clarence Danhof Classification of Entrepreneurs</h2>
+        <div class="figure-container">
+          <img src="docx_assets/diagram_co1_types_danhof.png" alt="Danhof Classification" class="figure-img" onclick="openModal(this.src)">
+          <div class="figure-caption">Figure 1.4: Clarence Danhof Entrepreneur Classification</div>
+        </div>
+        <ul>
+          <li><strong>Innovative Entrepreneurs:</strong> Aggressive pioneers who assemble novel factor combinations, introduce cutting-edge technology, and break existing monopolies (e.g., Steve Jobs, Elon Musk).</li>
+          <li><strong>Imitative (Adoptive) Entrepreneurs:</strong> Pragmatic operators who replicate proven innovations, tailoring them to local purchasing power and distribution conditions (e.g., Flipkart adapting Amazon).</li>
+          <li><strong>Fabian Entrepreneurs:</strong> Extremely cautious and skeptical. They introduce changes only when non-adoption poses an existential threat to business survival.</li>
+          <li><strong>Drone Entrepreneurs:</strong> Rigid traditionalists who strictly refuse to alter production methods despite continuous operating losses. Eventually driven out by market forces.</li>
+        </ul>
+
+        <h2>3. Alexander Osterwalder's Business Model Canvas (BMC)</h2>
+        <div class="figure-container">
+          <img src="docx_assets/diagram_co1_bmc.png" alt="Business Model Canvas" class="figure-img" onclick="openModal(this.src)">
+          <div class="figure-caption">Figure 1.6: Osterwalder's 9 Building Blocks Business Model Canvas</div>
+        </div>
+        <ul>
+          <li><strong>1. Value Propositions:</strong> Unique bundle of products/services solving customer pain points.</li>
+          <li><strong>2. Customer Segments:</strong> Targeted groups (Mass market, Niche, Segmented, Multi-sided).</li>
+          <li><strong>3. Channels:</strong> Pathways to deliver value across Awareness, Evaluation, Purchase, Delivery, After-sales.</li>
+          <li><strong>4. Customer Relationships:</strong> Personal assistance, automated service, communities, co-creation.</li>
+          <li><strong>5. Revenue Streams:</strong> Asset sales, subscriptions, licensing, usage fees, advertising.</li>
+          <li><strong>6. Key Resources:</strong> Physical, financial, intellectual property (IP), and human talent.</li>
+          <li><strong>7. Key Activities:</strong> Production, software development, platform/network management.</li>
+          <li><strong>8. Key Partnerships:</strong> Strategic alliances, coopetition, joint ventures, supplier networks.</li>
+          <li><strong>9. Cost Structure:</strong> Fixed costs, variable costs, economies of scale, cost vs value-driven.</li>
+        </ul>
+      </article>
+    </div>
+
+    <!-- ========================================================================= -->
+    <!-- TAB 3: UNIT 2 / CO2 NOTES -->
+    <!-- ========================================================================= -->
+    <div id="tab-co2" class="tab-content">
+      <article class="card">
+        <div class="card-header">
+          <div>
+            <span class="card-badge badge-unit">Unit 2 / CO2 • Comprehensive</span>
+            <h2 class="card-title">Module 2: The Entrepreneurship Journey & Opportunity Engineering</h2>
+          </div>
+        </div>
+
+        <h2>1. The 16 Sources of New Business Ideas</h2>
+        <div class="figure-container">
+          <img src="docx_assets/diagram_co2_16_sources.png" alt="16 Sources of Ideas" class="figure-img" onclick="openModal(this.src)">
+          <div class="figure-caption">Figure 2.1: 16 Recognized Sources of New Business Ideas</div>
+        </div>
+        <p>Divided into <strong>7 External Market Sources</strong> (Customers, Competitors, Channels, Government Gazettes, Financial Agencies, R&D Labs, Trade Fairs) and <strong>9 Structured Ideation Methods</strong> (FGD, Brainstorming, Collective Notebook, HIT, Value Analysis, SCAMPER, Synectics, Gap Analysis, Lifestyle Psychographics).</p>
+
+        <h2>2. Steve Blank's Customer Development Model</h2>
+        <div class="figure-container">
+          <img src="docx_assets/diagram_co2_customer_discovery_validation.png" alt="Customer Development" class="figure-img" onclick="openModal(this.src)">
+          <div class="figure-caption">Figure 2.6: Steve Blank 4-Stage Customer Development Model</div>
+        </div>
+        <ul>
+          <li><strong>Customer Discovery:</strong> Formulate 4 hypotheses (Problem, Solution, Price, GTM) and "Get Out of the Building" for qualitative user interviews.</li>
+          <li><strong>Customer Validation:</strong> Build a sales roadmap and sell the MVP to <em>Earlyvangelists</em> to prove the model is repeatable and scalable.</li>
+          <li><strong>Customer Creation:</strong> Scale user acquisition through heavy marketing spend and sales funnels.</li>
+          <li><strong>Company Building:</strong> Transition from agile startup teams to formal executive departments.</li>
+        </ul>
+
+        <h2>3. Feasibility Study (4 Pillars: TEOS) vs. Business Plan</h2>
+        <div class="figure-container">
+          <img src="docx_assets/diagram_co2_feasibility_pillars.png" alt="Feasibility Study Pillars" class="figure-img" onclick="openModal(this.src)">
+          <div class="figure-caption">Figure 2.7: The 4 Pillars of a Feasibility Study (TEOS)</div>
+        </div>
+
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Comparison Basis</th>
+                <th>Feasibility Study</th>
+                <th>Formal Business Plan</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Core Question</strong></td>
+                <td>"Will this idea work?" (Doability)</td>
+                <td>"How will we make it work?" (Execution)</td>
+              </tr>
+              <tr>
+                <td><strong>Chronology</strong></td>
+                <td>Conducted BEFORE the business plan</td>
+                <td>Prepared AFTER feasibility is positive</td>
+              </tr>
+              <tr>
+                <td><strong>Audience</strong></td>
+                <td>Internal founders, early angels</td>
+                <td>Commercial banks, VC firms, leadership</td>
+              </tr>
+              <tr>
+                <td><strong>Primary Outcome</strong></td>
+                <td>Decision to Proceed, Pivot, or Abandon</td>
+                <td>Strategic roadmap to deploy capital</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>4. 10 Core Sections of a Business Plan</h2>
+        <div class="figure-container">
+          <img src="docx_assets/diagram_co2_business_plan_sections.png" alt="10 Sections of Business Plan" class="figure-img" onclick="openModal(this.src)">
+          <div class="figure-caption">Figure 2.8: 10 Core Building Blocks of a Business Plan</div>
+        </div>
+        <ul>
+          <li><strong>1. Title Page & NDA:</strong> Corporate identity, contact details, confidentiality disclaimers.</li>
+          <li><strong>2. Executive Summary (Max 2 Pages):</strong> High-level overview of problem, solution, target market, ask, and team.</li>
+          <li><strong>3. Industry Overview:</strong> Macro trends, CAGR, regulatory landscape.</li>
+          <li><strong>4. Market Analysis:</strong> TAM, SAM, SOM sizing and competitor market share.</li>
+          <li><strong>5. Sales & Marketing Plan:</strong> 4Ps (Product, Price, Place, Promotion) and sales channels.</li>
+          <li><strong>6. Management Plan:</strong> Founder biographies, org chart, advisory board, equity cap table.</li>
+          <li><strong>7. Operating Plan:</strong> Facilities, manufacturing tech stack, supply chain logistics.</li>
+          <li><strong>8. Customer Segments:</strong> Demographic and psychographic buyer personas.</li>
+          <li><strong>9. Financial Plan:</strong> Pro-forma P&L, Balance Sheet, Cash Flow (3-5 Yr), Break-Even Analysis.</li>
+          <li><strong>10. Appendices:</strong> Letters of intent (LOIs), product patents, survey data.</li>
+        </ul>
+      </article>
+    </div>
+
+    <!-- ========================================================================= -->
+    <!-- TAB 4: DIAGRAM GALLERY -->
+    <!-- ========================================================================= -->
+    <div id="tab-diagrams" class="tab-content">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <span class="card-badge badge-teal">Visual Schematics (300 DPI)</span>
+            <h2 class="card-title">Complete Diagram & Flowchart Gallery</h2>
+          </div>
+          <span style="font-size: 0.85rem; color: var(--text-muted);">Click any diagram to view in high-resolution full screen</span>
+        </div>
+
+        <div class="gallery-grid">
+          <div class="gallery-item">
+            <img src="docx_assets/diagram_co1_functions.png" alt="6 Functions" onclick="openModal(this.src)">
+            <div>
+              <div class="gallery-title">1. Functions of an Entrepreneur</div>
+              <div class="gallery-tag">Unit 1 / CO1 • 6 Pillars</div>
+            </div>
+          </div>
+
+          <div class="gallery-item">
+            <img src="docx_assets/diagram_co1_competencies.png" alt="Competencies" onclick="openModal(this.src)">
+            <div>
+              <div class="gallery-title">2. Entrepreneurial Competencies</div>
+              <div class="gallery-tag">Unit 1 / CO1 • McClelland Model</div>
+            </div>
+          </div>
+
+          <div class="gallery-item">
+            <img src="docx_assets/diagram_co1_values.png" alt="Values" onclick="openModal(this.src)">
+            <div>
+              <div class="gallery-title">3. 4 Foundational Values</div>
+              <div class="gallery-tag">Unit 1 / CO1 • Values & Ethics</div>
+            </div>
+          </div>
+
+          <div class="gallery-item">
+            <img src="docx_assets/diagram_co1_types_danhof.png" alt="Danhof Types" onclick="openModal(this.src)">
+            <div>
+              <div class="gallery-title">4. Clarence Danhof Classification</div>
+              <div class="gallery-tag">Unit 1 / CO1 • 4 Entrepreneur Types</div>
+            </div>
+          </div>
+
+          <div class="gallery-item">
+            <img src="docx_assets/diagram_co1_entrepreneur_vs_intrapreneur.png" alt="Triad Comparison" onclick="openModal(this.src)">
+            <div>
+              <div class="gallery-title">5. Employee vs Intrapreneur vs Entrepreneur</div>
+              <div class="gallery-tag">Unit 1 / CO1 • Comparative Triad</div>
+            </div>
+          </div>
+
+          <div class="gallery-item">
+            <img src="docx_assets/diagram_co1_bmc.png" alt="Business Model Canvas" onclick="openModal(this.src)">
+            <div>
+              <div class="gallery-title">6. Business Model Canvas (9 Blocks)</div>
+              <div class="gallery-tag">Unit 1 / CO1 • Alexander Osterwalder</div>
+            </div>
+          </div>
+
+          <div class="gallery-item">
+            <img src="docx_assets/diagram_co2_process_journey.png" alt="Process Journey" onclick="openModal(this.src)">
+            <div>
+              <div class="gallery-title">7. 7-Stage Entrepreneurship Journey</div>
+              <div class="gallery-tag">Unit 2 / CO2 • Process Flowchart</div>
+            </div>
+          </div>
+
+          <div class="gallery-item">
+            <img src="docx_assets/diagram_co2_16_sources.png" alt="16 Sources" onclick="openModal(this.src)">
+            <div>
+              <div class="gallery-title">8. 16 Sources of Business Ideas</div>
+              <div class="gallery-tag">Unit 2 / CO2 • Ideation Breakdown</div>
+            </div>
+          </div>
+
+          <div class="gallery-item">
+            <img src="docx_assets/diagram_co2_scamper.png" alt="SCAMPER" onclick="openModal(this.src)">
+            <div>
+              <div class="gallery-title">9. SCAMPER Ideation Framework</div>
+              <div class="gallery-tag">Unit 2 / CO2 • Creative Checklist</div>
+            </div>
+          </div>
+
+          <div class="gallery-item">
+            <img src="docx_assets/diagram_co2_opportunity_assessment.png" alt="Opportunity Assessment" onclick="openModal(this.src)">
+            <div>
+              <div class="gallery-title">10. Thunderbird Opportunity Assessment Plan</div>
+              <div class="gallery-tag">Unit 2 / CO2 • 4 Sections</div>
+            </div>
+          </div>
+
+          <div class="gallery-item">
+            <img src="docx_assets/diagram_co2_customer_discovery_validation.png" alt="Customer Development" onclick="openModal(this.src)">
+            <div>
+              <div class="gallery-title">11. Steve Blank Customer Development</div>
+              <div class="gallery-tag">Unit 2 / CO2 • Discovery & Validation</div>
+            </div>
+          </div>
+
+          <div class="gallery-item">
+            <img src="docx_assets/diagram_co2_tam_sam_som.png" alt="TAM SAM SOM" onclick="openModal(this.src)">
+            <div>
+              <div class="gallery-title">12. TAM / SAM / SOM Market Sizing</div>
+              <div class="gallery-tag">Unit 2 / CO2 • Concentric Model</div>
+            </div>
+          </div>
+
+          <div class="gallery-item">
+            <img src="docx_assets/diagram_co2_feasibility_pillars.png" alt="Feasibility Pillars" onclick="openModal(this.src)">
+            <div>
+              <div class="gallery-title">13. 4 Pillars of Feasibility (TEOS)</div>
+              <div class="gallery-tag">Unit 2 / CO2 • Feasibility Study</div>
+            </div>
+          </div>
+
+          <div class="gallery-item">
+            <img src="docx_assets/diagram_co2_business_plan_sections.png" alt="Business Plan Sections" onclick="openModal(this.src)">
+            <div>
+              <div class="gallery-title">14. 10 Core Business Plan Sections</div>
+              <div class="gallery-tag">Unit 2 / CO2 • Investor Blueprint</div>
+            </div>
+          </div>
+
+          <div class="gallery-item">
+            <img src="docx_assets/diagram_innovation_matrix.png" alt="Innovation Matrix" onclick="openModal(this.src)">
+            <div>
+              <div class="gallery-title">15. 4-Quadrant Innovation Matrix</div>
+              <div class="gallery-tag">Unit 2 / CO2 • Technology vs Market</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========================================================================= -->
+    <!-- TAB 5: 1-PAGE REVISION CHEATSHEET -->
+    <!-- ========================================================================= -->
+    <div id="tab-revision" class="tab-content">
+      <article class="card">
+        <div class="card-header">
+          <div>
+            <span class="card-badge badge-accent">Rapid Revision Booster</span>
+            <h2 class="card-title">1-Page High-Yield Exam Cheatsheet</h2>
+          </div>
+        </div>
+
+        <h2>1. Scholar Attribution & Exact Quotation Matrix</h2>
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Theorist / Author</th>
+                <th>Year</th>
+                <th>Core Concept & Famous Quote</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Peter F. Drucker</strong></td>
+                <td>1985</td>
+                <td>"Innovation is the specific instrument of entrepreneurship; it endows resources with a new capacity to create wealth."</td>
+              </tr>
+              <tr>
+                <td><strong>Richard Cantillon</strong></td>
+                <td>1755</td>
+                <td>"An entrepreneur buys factors of production at certain prices in order to combine and sell them at uncertain prices."</td>
+              </tr>
+              <tr>
+                <td><strong>Joseph Schumpeter</strong></td>
+                <td>1934</td>
+                <td>"Creative Destruction" — 5 forms of dynamic innovation as the core engine of economic growth.</td>
+              </tr>
+              <tr>
+                <td><strong>Gifford Pinchot III</strong></td>
+                <td>1978</td>
+                <td>Coined "Intrapreneur" (Intra-Corporate Entrepreneurship) — innovating with corporate resources with zero personal liability.</td>
+              </tr>
+              <tr>
+                <td><strong>David McClelland</strong></td>
+                <td>1961</td>
+                <td>Identified the psychological "Need for Achievement" (N-Ach) as the primary driving motive of founders.</td>
+              </tr>
+              <tr>
+                <td><strong>Alexander Osterwalder</strong></td>
+                <td>2010</td>
+                <td>Architect of the 9-Building Block Business Model Canvas (BMC).</td>
+              </tr>
+              <tr>
+                <td><strong>Steve Blank</strong></td>
+                <td>2006</td>
+                <td>Customer Development Model: 4 Phases (Discovery -> Validation -> Creation -> Building) & defined Earlyvangelists.</td>
+              </tr>
+              <tr>
+                <td><strong>Clarence Danhof</strong></td>
+                <td>1949</td>
+                <td>Classified 4 entrepreneurial behavioral types: Innovative -> Imitative -> Fabian -> Drone.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>2. High-Yield Exam Memory Mnemonics</h2>
+        <ul>
+          <li><strong>I-R-O-D-M-F (6 Functions of Entrepreneur):</strong> Innovation, Risk taking, Organizing factors, Decision making, Management (POSDCORB), Framing challenges.</li>
+          <li><strong>T-E-O-S (4 Pillars of Feasibility):</strong> Technical, Economic, Operational, Schedule.</li>
+          <li><strong>S-C-A-M-P-E-R (Ideation Prompts):</strong> Substitute, Combine, Adapt, Modify/Magnify, Put to other uses, Eliminate/Minify, Reverse/Rearrange.</li>
+          <li><strong>4 Rules of Brainstorming:</strong> 1. No criticism, 2. Freewheeling welcomed, 3. Quantity desired, 4. Combine & improve.</li>
+          <li><strong>5 Traits of an Earlyvangelist:</strong> Has problem -> Aware of it -> Actively searching -> Has interim hack -> Has budget authority.</li>
+          <li><strong>9 BMC Blocks:</strong> Key Partners, Key Activities, Key Resources, Value Propositions, Customer Relationships, Channels, Customer Segments, Cost Structure, Revenue Streams.</li>
+          <li><strong>Synectics 2-Step Process:</strong> Step 1: Make the strange familiar -> Step 2: Make the familiar strange.</li>
+        </ul>
+      </article>
+    </div>
+
+  </main>
+
+  <!-- Image Modal / Lightbox -->
+  <div id="imageModal" class="modal" onclick="closeModal()">
+    <span class="modal-close">&times;</span>
+    <img id="modalImg" class="modal-content" src="" alt="Full view">
+  </div>
+
+  <script>
+    // Tab switching logic
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const tabContents = document.querySelectorAll('.tab-content');
+
+    tabBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.getAttribute('data-target');
+        
+        tabBtns.forEach(b => b.classList.remove('active'));
+        tabContents.forEach(c => c.classList.remove('active'));
+
+        btn.classList.add('active');
+        document.getElementById(target).classList.add('active');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    });
+
+    // Dark/Light Theme Toggle
+    const themeBtn = document.getElementById('themeToggle');
+    themeBtn.addEventListener('click', () => {
+      const current = document.documentElement.getAttribute('data-theme');
+      if (current === 'dark') {
+        document.documentElement.removeAttribute('data-theme');
+        themeBtn.textContent = '🌙 Theme';
+      } else {
+        document.documentElement.setAttribute('data-theme', 'dark');
+        themeBtn.textContent = '☀️ Theme';
+      }
+    });
+
+    // Search Filtering
+    const searchInput = document.getElementById('siteSearch');
+    searchInput.addEventListener('input', (e) => {
+      const term = e.target.value.toLowerCase().trim();
+      if (!term) {
+        document.querySelectorAll('.card').forEach(c => c.style.display = '');
+        return;
+      }
+
+      document.querySelectorAll('.card').forEach(card => {
+        const text = card.textContent.toLowerCase();
+        if (text.includes(term)) {
+          card.style.display = '';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    });
+
+    // Image Modal Logic
+    function openModal(src) {
+      const modal = document.getElementById('imageModal');
+      const modalImg = document.getElementById('modalImg');
+      modal.classList.add('active');
+      modalImg.src = src;
+    }
+
+    function closeModal() {
+      document.getElementById('imageModal').classList.remove('active');
+    }
+  </script>
+</body>
+</html>

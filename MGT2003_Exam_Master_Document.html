@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MGT2003: Technology Entrepreneurship - Master Exam Notes & Revision Guide</title>
+<style>
+  :root {
+    --primary: #1e3a8a;
+    --secondary: #0284c7;
+    --accent: #d97706;
+    --bg: #f8fafc;
+    --card-bg: #ffffff;
+    --text: #1e293b;
+    --text-muted: #64748b;
+    --border: #e2e8f0;
+    --highlight: #f0fdf4;
+    --highlight-border: #86efac;
+  }
+  @media print {
+    body { font-size: 11pt; background: #fff; color: #000; }
+    .no-print { display: none; }
+    .page-break { page-break-before: always; }
+    .card { box-shadow: none; border: 1px solid #ccc; }
+  }
+  body {
+    font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.6;
+    color: var(--text);
+    background-color: var(--bg);
+    margin: 0;
+    padding: 20px;
+  }
+  .container {
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+  header {
+    background: linear-gradient(135deg, #1e3a8a 0%, #0369a1 100%);
+    color: white;
+    padding: 30px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  }
+  header h1 { margin: 0 0 10px 0; font-size: 28px; }
+  header p { margin: 0; font-size: 15px; opacity: 0.9; }
+  .badge-container { margin-top: 15px; display: flex; gap: 10px; flex-wrap: wrap; }
+  .badge {
+    background: rgba(255,255,255,0.2);
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .card {
+    background: var(--card-bg);
+    border-radius: 10px;
+    padding: 25px;
+    margin-bottom: 25px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    border: 1px solid var(--border);
+  }
+  h2 {
+    color: var(--primary);
+    border-bottom: 2px solid var(--secondary);
+    padding-bottom: 8px;
+    margin-top: 0;
+    font-size: 22px;
+  }
+  h3 {
+    color: #0f172a;
+    margin-top: 20px;
+    font-size: 18px;
+  }
+  h4 {
+    color: #334155;
+    margin-bottom: 5px;
+    font-size: 15px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 15px 0;
+    font-size: 14px;
+  }
+  th, td {
+    border: 1px solid var(--border);
+    padding: 10px 12px;
+    text-align: left;
+  }
+  th {
+    background-color: #f1f5f9;
+    color: var(--primary);
+    font-weight: 600;
+  }
+  tr:nth-child(even) { background-color: #f8fafc; }
+  .quote-box {
+    background-color: #eff6ff;
+    border-left: 4px solid var(--secondary);
+    padding: 12px 16px;
+    margin: 15px 0;
+    border-radius: 0 8px 8px 0;
+    font-style: italic;
+  }
+  .quote-author {
+    display: block;
+    font-style: normal;
+    font-weight: bold;
+    color: var(--primary);
+    margin-top: 6px;
+    font-size: 13px;
+  }
+  .diagram-box {
+    background: #0f172a;
+    color: #38bdf8;
+    padding: 18px;
+    border-radius: 8px;
+    font-family: 'Consolas', 'Courier New', monospace;
+    font-size: 13px;
+    line-height: 1.4;
+    overflow-x: auto;
+    margin: 15px 0;
+    white-space: pre;
+  }
+  .highlight-card {
+    background-color: var(--highlight);
+    border: 1px solid var(--highlight-border);
+    border-radius: 8px;
+    padding: 15px 20px;
+    margin: 15px 0;
+  }
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+  }
+  @media (max-width: 768px) {
+    .grid-2 { grid-template-columns: 1fr; }
+  }
+  .pill-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 10px 0;
+  }
+  .pill {
+    background: #e0f2fe;
+    color: #0369a1;
+    padding: 5px 12px;
+    border-radius: 15px;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .formula-card {
+    background: #fffbeb;
+    border-left: 4px solid var(--accent);
+    padding: 12px 16px;
+    margin: 10px 0;
+    border-radius: 0 8px 8px 0;
+  }
+  .btn-print {
+    background: #10b981;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-bottom: 20px;
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <button class="btn-print no-print" onclick="window.print()">🖨️ Print or Save as PDF</button>
+
+  <header>
+    <h1>🎓 Technology Entrepreneurship (MGT2003)</h1>
+    <p>Comprehensive Master Exam Notes & High-Yield Revision Guide (CO1 & CO2)</p>
+    <div class="badge-container">
+      <span class="badge">Target: 5 Questions × 10 Marks = 50 Marks</span>
+      <span class="badge">Complete CO1 & CO2 Syllabus</span>
+      <span class="badge">Includes Diagrams, Frameworks & Comparisons</span>
+    </div>
+  </header>
+
+  <!-- MODULE 1: CO1 -->
+  <div class="card">
+    <h2>UNIT 1 (CO1): Understanding Entrepreneurship</h2>
+
+    <h3>1. Definitions & Scholar Quotes</h3>
+    <div class="quote-box">
+      "Entrepreneur is one who always searches for change, responds to it, and exploits it as an opportunity. Innovation is the specific instrument of entrepreneurship. It is an act that endows resources with a new capacity to create wealth; innovation indeed creates a resource."
+      <span class="quote-author">— Peter F. Drucker</span>
+    </div>
+    <div class="quote-box">
+      "An entrepreneur is an agent who buys factors of production at certain prices in order to combine them into a product with a view to selling it at uncertain prices in the future."
+      <span class="quote-author">— Richard Cantillon</span>
+    </div>
+
+    <h3>2. Core Functions of an Entrepreneur (10-Mark Essential Framework)</h3>
+    <div class="diagram-box">
+                      ┌──────────────────────────────────────────────┐
+                      │          FUNCTIONS OF AN ENTREPRENEUR        │
+                      └──────────────────────┬───────────────────────┘
+     ┌───────────────────┬───────────────────┼───────────────────┬───────────────────┐
+     ▼                   ▼                   ▼                   ▼                   ▼
+1. Innovation       2. Risk &           3. Factor           4. Strategic        5. Leadership &
+   & Product           Uncertainty         Mobilization        Decision-Making     Organization
+   Creation            Absorption          (Land, Labour,      (Location, Site,    Building
+                                            Capital)            Financing)</div>
+
+    <ol>
+      <li><strong>Innovation:</strong> Introduction of novel products, production methods, tapping new markets, or discovering alternative raw material sources (e.g., Tata Nano).</li>
+      <li><strong>Risk Assumption & Uncertainty Absorption:</strong> Bearing financial, technological, and market risks caused by shifting policies, competition, and macroeconomic turbulence.</li>
+      <li><strong>Organization Building & Factor Mobilization:</strong> Assembling and synchronizing <em>Land, Labour, Capital, and Technology</em> into an operational entity.</li>
+      <li><strong>Strategic Business Decision Making:</strong> Deciding site location, product lines, capital structures, and pivoting under ambiguous market conditions.</li>
+      <li><strong>Management & Leadership:</strong> Directing, coordinating, motivating teams, and building a high-trust performance culture.</li>
+      <li><strong>Framing Challenges & Building Commitment:</strong> Breaking down ambiguous crises into solvable milestones and aligning team stamina.</li>
+    </ol>
+
+    <h3>3. Key Competencies of Successful Entrepreneurs</h3>
+    <div class="grid-2">
+      <div class="highlight-card">
+        <h4>1. Curiosity & Inquisitiveness</h4>
+        <p>Continuous inquiry into unmet customer problems; challenging existing paradigms.</p>
+      </div>
+      <div class="highlight-card">
+        <h4>2. Structured Experimentation</h4>
+        <p>Formulating testable hypotheses and building Minimum Viable Products (MVPs) before spending big capital.</p>
+      </div>
+      <div class="highlight-card">
+        <h4>3. Adaptability & Cognitive Agility</h4>
+        <p>Iterating and pivoting business models dynamically based on real-world feedback.</p>
+      </div>
+      <div class="highlight-card">
+        <h4>4. Calculated Risk Mitigation</h4>
+        <p>Actively managing the risk-reward ratio to capture the upside while hedging the downside.</p>
+      </div>
+      <div class="highlight-card">
+        <h4>5. Comfort with Failure & Will to Win</h4>
+        <p>Treating failures as essential data points; maintaining an unstoppable drive to succeed.</p>
+      </div>
+      <div class="highlight-card">
+        <h4>6. Cross-Functional Team Building</h4>
+        <p>Recognizing personal limitations and assembling complementary talent across tech, sales, and finance.</p>
+      </div>
+    </div>
+
+    <h3>4. Entrepreneurial Values (The 4 Core Pillars)</h3>
+    <ul>
+      <li><strong>Innovativeness & Creativity:</strong> Commitment to novel value creation rather than passive imitation.</li>
+      <li><strong>Independence & Ownership:</strong> Strong internal locus of control and desire for self-determination.</li>
+      <li><strong>Quest for Outstanding Achievement:</strong> High achievement motivation (David McClelland’s N-Ach) and self-set benchmarks of excellence.</li>
+      <li><strong>Respect for Work & Ethics:</strong> Uncompromising operational integrity, transparency with stakeholders, and societal responsibility.</li>
+    </ul>
+
+    <h3>5. Types of Entrepreneurs (Clarence Danhof Classification)</h3>
+    <div class="pill-list">
+      <span class="pill">1. Innovative (Disruptive Pioneers)</span>
+      <span class="pill">2. Imitative / Adoptive (Localizers)</span>
+      <span class="pill">3. Fabian (Cautious / Skeptical)</span>
+      <span class="pill">4. Drone (Rigid Traditionalists)</span>
+    </div>
+
+    <h3>6. Comparative Analysis: Entrepreneur vs Intrapreneur vs Employee</h3>
+    <div class="quote-box">
+      The term <strong>"Intrapreneur"</strong> was coined by <strong>Gifford Pinchot III and Elizabeth S. Pinchot (1978)</strong> in "Intra-Corporate Entrepreneurship". Examples: 3M Post-It Notes, Sony PlayStation, Google Gmail.
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Dimension</th>
+          <th>Traditional Employee</th>
+          <th>Corporate Intrapreneur</th>
+          <th>Independent Entrepreneur</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Primary Goal</strong></td>
+          <td>Job security, recurring salary, steady promotion</td>
+          <td>Driving intra-firm innovation & new corporate lines</td>
+          <td>Building an independent, scalable venture</td>
+        </tr>
+        <tr>
+          <td><strong>Capital & Risk</strong></td>
+          <td>Zero capital investment; zero financial risk</td>
+          <td>Zero personal capital; corporate R&D budget</td>
+          <td>Personal savings, investor equity; 100% financial risk</td>
+        </tr>
+        <tr>
+          <td><strong>Autonomy Level</strong></td>
+          <td>Strict adherence to corporate SOPs</td>
+          <td>Operational autonomy within corporate boundaries</td>
+          <td>Full sovereign strategic and operational control</td>
+        </tr>
+        <tr>
+          <td><strong>Resource Access</strong></td>
+          <td>Standard departmental equipment</td>
+          <td>Leverages parent company's labs, brand, and cash</td>
+          <td>Must personally discover, negotiate, and mobilize all resources</td>
+        </tr>
+        <tr>
+          <td><strong>Compensation</strong></td>
+          <td>Fixed salary + standard perks</td>
+          <td>Salary + performance bonuses + venture incentives</td>
+          <td>Residual profits, venture equity, unlimited upside</td>
+        </tr>
+        <tr>
+          <td><strong>Failure Impact</strong></td>
+          <td>Negative appraisal</td>
+          <td>Absorbed within corporate R&D write-offs</td>
+          <td>Personal bankruptcy, loss of equity, reputational risk</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>7. Business Model Canvas (Alexander Osterwalder - 9 Building Blocks)</h3>
+    <div class="diagram-box">
+┌─────────────────┬──────────────────┬─────────────────┬──────────────────┬─────────────────┐
+│                 │  Key Activities  │                 │  Customer Rel.   │                 │
+│  Key Partners   ├──────────────────┤Value Proposition├──────────────────┤Customer Segments│
+│  (Suppliers &   │  Key Resources   │(Core value/USPs)│    Channels      │ (Target buyers) │
+│   alliances)    │(Assets, IP, team)│                 │ (Delivery paths) │                 │
+├─────────────────┴──────────────────┴─────────────────┴──────────────────┴─────────────────┤
+│         Cost Structure (Fixed & Variable costs)      │  Revenue Streams (Pricing models)  │
+└──────────────────────────────────────────────────────┴────────────────────────────────────┘</div>
+  </div>
+
+  <div class="page-break"></div>
+
+  <!-- MODULE 2: CO2 -->
+  <div class="card">
+    <h2>UNIT 2 (CO2): Entrepreneurship Journey & Opportunity Engineering</h2>
+
+    <h3>1. 16 Sources of New Business Ideas</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Category</th>
+          <th>Source / Ideation Method</th>
+          <th>Core Exam Explanation</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td rowspan="7"><strong>External Market Sources</strong></td>
+          <td>1. Customers</td>
+          <td>Direct analysis of consumer complaints, feedback, and unmet expectations.</td>
+        </tr>
+        <tr>
+          <td>2. Existing Organizations</td>
+          <td>Benchmarking competitor weaknesses and identifying unserved market niches.</td>
+        </tr>
+        <tr>
+          <td>3. Distribution Channels</td>
+          <td>Distributors and dealers who observe on-ground purchasing friction daily.</td>
+        </tr>
+        <tr>
+          <td>4. Government</td>
+          <td>Patent Office gazettes (uncommercialized patents), national plans, and subsidies.</td>
+        </tr>
+        <tr>
+          <td>5. Financial Institutions</td>
+          <td>Sector reports highlighting underfunded, high-growth industries.</td>
+        </tr>
+        <tr>
+          <td>6. Research & Development (R&D)</td>
+          <td>Formal university/corporate research labs and informal grassroots inventions.</td>
+        </tr>
+        <tr>
+          <td>7. Trade Shows & Fairs</td>
+          <td>Exhibitions showing global advancements in machinery, processes, and materials.</td>
+        </tr>
+        <tr>
+          <td rowspan="9"><strong>Structured Ideation Techniques</strong></td>
+          <td>8. Focus Groups (FGD)</td>
+          <td>Trained moderator leading 8 to 14 target consumers in an in-depth needs discussion.</td>
+        </tr>
+        <tr>
+          <td>9. Brainstorming (4 Rules)</td>
+          <td><strong>(1) No criticism, (2) Freewheeling welcome, (3) Quantity desired, (4) Combine & improve.</strong></td>
+        </tr>
+        <tr>
+          <td>10. Collective Notebook</td>
+          <td>Participants record daily ideas (1–3 times/day) in a pocket diary for a month.</td>
+        </tr>
+        <tr>
+          <td>11. Heuristics Method (HIT)</td>
+          <td>Heuristic Ideation Technique: Matrix mapping of product concept combinations.</td>
+        </tr>
+        <tr>
+          <td>12. Value Analysis</td>
+          <td>Evaluating each product component to cut costs while retaining performance.</td>
+        </tr>
+        <tr>
+          <td>13. Checklist (SCAMPER)</td>
+          <td><strong>S</strong>ubstitute, <strong>C</strong>ombine, <strong>A</strong>dapt, <strong>M</strong>odify/Magnify, <strong>P</strong>ut to other uses, <strong>E</strong>liminate, <strong>R</strong>everse.</td>
+        </tr>
+        <tr>
+          <td>14. Synectics Method</td>
+          <td>2-Phase psychological analogy: <em>(1) Make strange familiar $\rightarrow$ (2) Make familiar strange</em>.</td>
+        </tr>
+        <tr>
+          <td>15. Market Gap Analysis</td>
+          <td>Quantitative hopper method identifying demand-supply discrepancies.</td>
+        </tr>
+        <tr>
+          <td>16. Lifestyle Analysis</td>
+          <td>Tracking consumer psychographics and evolving <strong>AIO</strong> (Activities, Interests, Opinions).</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>2. Opportunity Identification vs. Assessment</h3>
+    <ul>
+      <li><strong>Idea vs Opportunity:</strong> An idea is a mental concept; an opportunity is a commercially viable, timely, and scalable proposition backed by paying customer demand.</li>
+      <li><strong>4 Ways to Identify:</strong> (1) Listen to potential leads, (2) Listen to current users, (3) Analyze competitor flaws, (4) Track macro trends.</li>
+    </ul>
+
+    <h3>3. The Opportunity Assessment Plan (Thunderbird 4-Section Framework)</h3>
+    <div class="highlight-card">
+      <ol>
+        <li><strong>Section 1: Product / Service Description:</strong> Specific pain point solved, unique IP/patents, competitor differentiation (USPs).</li>
+        <li><strong>Section 2: Assessment of the Opportunity:</strong> Market size (TAM/SAM), 5-year CAGR, customer persona, value-chain monetization.</li>
+        <li><strong>Section 3: Entrepreneurial Self & Team Fit:</strong> Founder domain skills, team gaps, stamina, and unfair advantages.</li>
+        <li><strong>Section 4: Translation Roadmap:</strong> Chronological milestones, capital requirements, and funding source strategy.</li>
+      </ol>
+    </div>
+
+    <h3>4. Steve Blank's Customer Development Model</h3>
+    <div class="diagram-box">
+┌───────────────────────────┐      ┌───────────────────────────┐
+│   1. CUSTOMER DISCOVERY   │ ──▶  │   2. CUSTOMER VALIDATION  │
+│   Hypothesis Testing &    │      │   Sell to Earlyvangelists │
+│  "Get Out of the Building"│ ◀──  │   & Verify Sales Roadmap  │
+└─────────────┬─────────────┘      └─────────────┬─────────────┘
+              │ (If Not Validated, Pivot)        │ (If Validated)
+              ▼                                  ▼
+┌───────────────────────────┐      ┌───────────────────────────┐
+│   4. COMPANY BUILDING     │ ◀──  │   3. CUSTOMER CREATION    │
+│   Scale Formal Execution  │      │   Demand Gen & Marketing  │
+└───────────────────────────┘      └───────────────────────────┘</div>
+
+    <h4>The 5 Characteristics of an "Earlyvangelist":</h4>
+    <ol>
+      <li>Has a painful problem.</li>
+      <li>Is fully aware of having the problem.</li>
+      <li>Is actively searching for a solution and has a budget timetable.</li>
+      <li>Has assembled an interim patchwork solution.</li>
+      <li>Has budget authority to purchase an MVP immediately.</li>
+    </ol>
+
+    <h3>5. Feasibility Study (4 Pillars) vs. Business Plan</h3>
+    <div class="grid-2">
+      <div class="highlight-card">
+        <h4>1. Economic Feasibility</h4>
+        <p>Cost-benefit analysis of tangible (hardware, rent) and intangible costs (morale, brand risk); ROI & break-even forecasts.</p>
+      </div>
+      <div class="highlight-card">
+        <h4>2. Technical Feasibility</h4>
+        <p>Evaluating if internal engineering talent, hardware, and tech stack can build the product reliably.</p>
+      </div>
+      <div class="highlight-card">
+        <h4>3. Operational Feasibility</h4>
+        <p>Assessing how well the solution fits the client's working environment and organizational workflows.</p>
+      </div>
+      <div class="highlight-card">
+        <h4>4. Schedule Feasibility</h4>
+        <p>Evaluating the probability of completing the project within targeted launch deadlines.</p>
+      </div>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Comparison Basis</th>
+          <th>Feasibility Study</th>
+          <th>Business Plan</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Core Question</strong></td>
+          <td><strong>"Will this idea work?"</strong> (Doability & Viability)</td>
+          <td><strong>"How will we make it work?"</strong> (Execution & Strategy)</td>
+        </tr>
+        <tr>
+          <td><strong>Timing</strong></td>
+          <td>Conducted <em>before</em> committing capital</td>
+          <td>Created <em>after</em> positive feasibility results</td>
+        </tr>
+        <tr>
+          <td><strong>Primary Purpose</strong></td>
+          <td>Go / No-Go decision filter</td>
+          <td>Operational roadmap & pitching investors (VCs/Banks)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>6. Structure of a Business Plan (10 Core Sections) & 11 Challenges</h3>
+    <div class="grid-2">
+      <div>
+        <h4>10 Standard Business Plan Sections:</h4>
+        <ol>
+          <li>Title Page & NDA</li>
+          <li>Executive Summary (Written last, max 2 pages)</li>
+          <li>Industry Overview & Trends</li>
+          <li>Market Analysis (TAM/SAM/SOM)</li>
+          <li>Sales & Marketing Plan (Pricing & Channels)</li>
+          <li>Management Plan & Team Bios</li>
+          <li>Operating Plan (Supply chain & facilities)</li>
+          <li>Customer Segmentation (Demographics & AIO)</li>
+          <li>Financial Plan (3-5 Year pro-formas, Break-Even)</li>
+          <li>Appendices & Exhibits (Patents, LOIs, Surveys)</li>
+        </ol>
+      </div>
+      <div>
+        <h4>11 Execution Challenges:</h4>
+        <ol>
+          <li>Actually starting (Procrastination)</li>
+          <li>Forecasting financials for unproven concepts</li>
+          <li>Dialing in precise target demographics</li>
+          <li>Predicting technological shifts</li>
+          <li>Maintaining concise brevity</li>
+          <li>Telling a compelling investment story</li>
+          <li>Setting grounded, realistic milestones</li>
+          <li>Challenging founder assumptions</li>
+          <li>Balancing flexibility with disciplined structure</li>
+          <li>Proving monetization & willingness to pay</li>
+          <li>Bridging the execution gap</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+
+  <div class="page-break"></div>
+
+  <!-- REVISION SHEET -->
+  <div class="card">
+    <h2>⚡ High-Yield Exam Morning Revision Cheatsheet</h2>
+
+    <div class="grid-2">
+      <div class="formula-card">
+        <strong>Scholar Attribution:</strong>
+        <ul>
+          <li><strong>Peter Drucker:</strong> Innovation as specific instrument.</li>
+          <li><strong>Richard Cantillon:</strong> Certain buying vs. uncertain selling.</li>
+          <li><strong>Gifford Pinchot (1978):</strong> Intrapreneurship.</li>
+          <li><strong>Steve Blank:</strong> Customer Development Model.</li>
+          <li><strong>Alexander Osterwalder:</strong> 9-Block BMC.</li>
+        </ul>
+      </div>
+      <div class="formula-card">
+        <strong>Key Memory Mnemonics:</strong>
+        <ul>
+          <li><strong>Functions of Entrepreneur:</strong> <code>I-R-O-D-M-F</code> (Innovation, Risk, Organizing, Decision, Management, Framing).</li>
+          <li><strong>Feasibility Pillars:</strong> <code>T-E-O-S</code> (Technical, Economic, Operational, Schedule).</li>
+          <li><strong>Idea Checklist:</strong> <code>S-C-A-M-P-E-R</code>.</li>
+          <li><strong>Brainstorming:</strong> No criticism, Free wheel, Quantity, Combine.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3>Top 5 10-Mark Questions - Golden Answering Blueprint:</h3>
+    <ol>
+      <li><strong>Q1 (Functions & Competencies):</strong> Quote Drucker/Cantillon $\rightarrow$ Draw 6-Pillar Functions Diagram $\rightarrow$ Detail 8 Competencies $\rightarrow$ Explain 4 Values & "Overcomer" concept $\rightarrow$ Real Example (Tata Nano).</li>
+      <li><strong>Q2 (Entrepreneur vs Intrapreneur):</strong> Cite Gifford Pinchot (1978) $\rightarrow$ Draw 6-Row Comparison Table $\rightarrow$ Explain Corporate Sponsorship vs Sovereign Risk $\rightarrow$ Examples (3M Post-it, PlayStation, Gmail).</li>
+      <li><strong>Q3 (Innovation & Sources):</strong> Quote Drucker on wealth-endowment $\rightarrow$ Draw 16-Source Diagram $\rightarrow$ Explain External Sources $\rightarrow$ Detail Brainstorming (4 rules), SCAMPER, Synectics (2 steps), HIT.</li>
+      <li><strong>Q4 (Opportunity Identification & Assessment):</strong> Differentiate Idea vs Opportunity $\rightarrow$ Explain 4 Listening Posts $\rightarrow$ Explain 6 Evaluation Factors $\rightarrow$ Draw 4-Part Thunderbird Opportunity Assessment Matrix.</li>
+      <li><strong>Q5 (Customer Validation & Feasibility vs Business Plan):</strong> Draw Steve Blank's 4-Phase Model $\rightarrow$ List 5 Earlyvangelist Traits $\rightarrow$ Draw TEOS Feasibility Diagram $\rightarrow$ Contrast Feasibility vs Business Plan table $\rightarrow$ List 10 Business Plan Sections & 9 BMC Blocks.</li>
+    </ol>
+  </div>
+</div>
+
+</body>
+</html>
